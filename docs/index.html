@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en-PH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#182c49">
+  <meta name="description" content="Explore Quackie's Duckie burgers, rice meals, sides, and drinks. Build a pickup order on your phone.">
+  <title>Quackie | The Duckie Menu</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#menu">Skip to menu</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Quackie home">
+        <img src="./assets/quackie-logo.webp" width="72" height="72" alt="Quackie thumbs-up duck logo">
+      </a>
+      <nav class="header-nav" aria-label="Main">
+        <a href="#menu">Menu</a>
+        <button class="link-button" type="button" data-open="orders">My orders</button>
+      </nav>
+      <div class="header-actions">
+        <button class="button button-outline install-trigger" type="button" id="install-button">Install app</button>
+        <button class="button button-navy header-bag" type="button" data-open="bag">
+          <span class="bag-icon" aria-hidden="true"></span>
+          <span>Bag</span>
+          <span class="header-count" id="header-count" aria-label="0 items">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <p class="offline-notice" id="offline-notice" role="status" hidden>Offline. The menu and saved orders are available on this device.</p>
+
+  <main class="page">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Duck burgers <span>&amp; rice meals.</span></h1>
+        <p>Crispy pulled duck, garlic rice, and a bright squeeze of calamansi. Rice meals from ₱109.</p>
+        <a class="button button-gold hero-cta" href="#menu">Browse menu <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art">
+        <img src="./assets/hero-duckie-burger.webp" width="1200" height="900" alt="Toasted Duckie Burger with crispy pulled duck, cucumber, and garlic-calamansi mayo" fetchpriority="high">
+        <button class="hero-product" type="button" data-add="duckie-burger" aria-label="Add Duckie Burger">
+          <span><strong>Duckie Burger</strong><span class="hero-price" id="hero-price">₱129</span></span>
+          <span class="add-icon" aria-hidden="true">+</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="menu" id="menu" aria-labelledby="menu-title" tabindex="-1">
+      <div class="menu-heading">
+        <h2 id="menu-title">The Duckie menu</h2>
+        <label class="menu-search">
+          <span class="search-icon" aria-hidden="true"></span>
+          <span class="sr-only">Search the menu</span>
+          <input type="search" id="menu-search" placeholder="Search the menu" autocomplete="off">
+        </label>
+      </div>
+      <div class="menu-filters" role="group" aria-label="Menu categories">
+        <button type="button" data-category="all" aria-pressed="true">All items</button>
+        <button type="button" data-category="meals" aria-pressed="false">Rice meals</button>
+        <button type="button" data-category="burgers" aria-pressed="false">Burgers</button>
+        <button type="button" data-category="sides" aria-pressed="false">Sides</button>
+        <button type="button" data-category="drinks" aria-pressed="false">Duckie Drinks</button>
+      </div>
+      <div class="product-grid" id="product-grid"></div>
+      <div class="empty-state" id="empty-menu" hidden>
+        <p>No Duckie items matched your search.</p>
+        <button class="button button-outline" id="reset-filters" type="button">Show all items</button>
+      </div>
+      <noscript><p>Enable JavaScript to browse the full Duckie menu and build an order.</p></noscript>
+    </section>
+
+    <footer class="site-footer">
+      <p>Concept food photos and proposed Philippine counter prices.</p>
+      <button class="link-button" type="button" data-open="orders">My orders</button>
+    </footer>
+  </main>
+
+  <div class="bag-bar" id="bag-bar" hidden>
+    <button class="button button-navy" type="button" data-open="bag">
+      <span><span class="bag-icon" aria-hidden="true"></span> <span id="bag-bar-count">0 items</span></span>
+      <strong>View bag</strong>
+      <span id="bag-bar-total">₱0</span>
+    </button>
+  </div>
+  <p id="app-status" class="sr-only" role="status"></p>
+
+  <dialog id="bag" class="drawer" aria-labelledby="bag-title">
+    <div class="drawer-content">
+      <header class="drawer-header">
+        <h2 id="bag-title">Your bag</h2>
+        <button class="close-button" type="button" data-close aria-label="Close bag" autofocus>×</button>
+      </header>
+      <div class="drawer-scroll">
+        <div id="empty-bag" class="empty-state">
+          <p>Your bag is empty.</p>
+          <a class="button button-outline" href="#menu" data-close>Browse menu</a>
+        </div>
+        <ul id="bag-items" class="bag-items" aria-label="Items in your bag"></ul>
+        <form id="order-form" hidden>
+          <fieldset class="order-method">
+            <legend>How would you like your order?</legend>
+            <label><input type="radio" name="method" value="pickup" checked><span>Pickup</span></label>
+            <label><input type="radio" name="method" value="dine-in"><span>Dine-in</span></label>
+          </fieldset>
+          <label class="note-label" for="order-note">Order note <span>(optional)</span></label>
+          <textarea id="order-note" maxlength="160" rows="2" placeholder="Example: dip on the side"></textarea>
+        </form>
+      </div>
+      <div class="drawer-bottom" id="bag-summary" hidden>
+        <div class="total-line"><span>Total</span><strong id="bag-total">₱0</strong></div>
+        <button type="submit" form="order-form" class="button button-gold button-wide">Save order</button>
+        <p class="fine-print">Saves a draft on this device for you to review or share.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="orders" class="drawer" aria-labelledby="orders-title">
+    <div class="drawer-content">
+      <header class="drawer-header">
+        <h2 id="orders-title">My orders</h2>
+        <button class="close-button" type="button" data-close aria-label="Close orders" autofocus>×</button>
+      </header>
+      <div class="drawer-scroll">
+        <p class="order-notice" id="order-notice" role="status" hidden></p>
+        <p class="fine-print">Drafts on this device. Share an order with the store to arrange pickup or dine-in.</p>
+        <div id="order-list" class="order-list"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="install" class="install-dialog" aria-labelledby="install-title">
+    <header class="drawer-header">
+      <h2 id="install-title">Install Quackie</h2>
+      <button class="close-button" type="button" data-close aria-label="Close install instructions" autofocus>×</button>
+    </header>
+    <div class="install-steps">
+      <p><strong>Android or desktop</strong><br>Open your browser menu and choose <b>Install app</b> or <b>Add to Home Screen</b>.</p>
+      <p><strong>iPhone or iPad</strong><br>Open Quackie in Safari, tap <b>Share</b>, then tap <b>Add to Home Screen</b>.</p>
+    </div>
+  </dialog>
+
+  <template id="product-template">
+    <article class="product-card">
+      <div class="product-image"><img width="508" height="508" loading="lazy" decoding="async" alt=""></div>
+      <div class="product-copy">
+        <h3 class="product-name"></h3>
+        <p class="product-description"></p>
+        <div class="product-order">
+          <strong class="product-price"></strong>
+          <button class="add-button" type="button"><span aria-hidden="true">+</span></button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <template id="bag-line-template">
+    <li class="bag-line">
+      <img width="62" height="62" alt="">
+      <div class="bag-line-copy"><strong class="bag-line-name"></strong><span class="bag-line-price"></span></div>
+      <div class="quantity">
+        <button type="button" data-change="-1">−</button>
+        <span class="quantity-count"></span>
+        <button type="button" data-change="1">+</button>
+      </div>
+    </li>
+  </template>
+</body>
+</html>

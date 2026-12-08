@@ -1,0 +1,88 @@
+export const MENU = [
+  {
+    id: "duckie-meal",
+    category: "meals",
+    name: "Duckie Meal",
+    description: "Crispy pulled duck, duck garlic rice, and bawang-calamansi dip.",
+    price: 149,
+  },
+  {
+    id: "duckie-burger",
+    category: "burgers",
+    name: "Duckie Burger",
+    description: "Crisped duck, pickled cucumber, cabbage, and calamansi mayo on a toasted bun.",
+    price: 129,
+  },
+  {
+    id: "duckie-supreme",
+    category: "burgers",
+    name: "Duckie Supreme",
+    description: "Two layers of pulled duck with adobo glaze, cucumber, and calamansi mayo.",
+    price: 199,
+  },
+  {
+    id: "duckie-adobo-rice",
+    category: "meals",
+    name: "Duckie Adobo Rice",
+    description: "Tender braised duck in garlic adobo gravy over duck garlic rice.",
+    price: 109,
+  },
+  {
+    id: "duckie-sisig-rice",
+    category: "meals",
+    name: "Duckie Sisig Rice",
+    description: "Chopped duck, griddled red onion, and calamansi with garlic rice. Sili on request.",
+    price: 169,
+  },
+  {
+    id: "duckie-pandesal",
+    category: "burgers",
+    name: "Duckie Pandesal",
+    description: "Toasted pandesal stuffed with pulled adobo duck and sliced cucumber.",
+    price: 89,
+  },
+  {
+    id: "duckie-lumpia",
+    category: "sides",
+    name: "Duckie Lumpia",
+    description: "Three crisp rolls filled with minced duck and vegetables, with calamansi dip.",
+    price: 79,
+  },
+  {
+    id: "duckie-loaded-fries",
+    category: "sides",
+    name: "Duckie Loaded Fries",
+    description: "Golden fries topped with crisp duck flakes, adobo gravy, and scallions.",
+    price: 119,
+  },
+  {
+    id: "duckie-garlic-rice",
+    category: "sides",
+    name: "Duckie Garlic Rice",
+    description: "An extra scoop of duck-fat garlic rice topped with duck flakes.",
+    price: 35,
+  },
+  {
+    id: "duckie-calamansi-cooler",
+    category: "drinks",
+    name: "Duckie Calamansi Cooler",
+    description: "Fresh calamansi juice, gently sweetened and poured over ice.",
+    price: 45,
+  },
+  {
+    id: "duckie-iced-tea",
+    category: "drinks",
+    name: "Duckie Iced Tea",
+    description: "Chilled brewed black tea with citrus and a little cane sugar.",
+    price: 39,
+  },
+  {
+    id: "duckie-gulaman",
+    category: "drinks",
+    name: "Duckie Gulaman",
+    description: "Brown-sugar cooler with sago pearls and jelly cubes.",
+    price: 49,
+  },
+];
+
+export const productImage = (id) => `./assets/${id}.webp`;
