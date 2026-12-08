@@ -29,4 +29,4 @@ From the repo root, run `python -m http.server 8000 --directory docs` and open [
 
 The catalog is in [docs/menu.js](docs/menu.js). When changing product artwork, add its path to the [offline asset list](docs/offline-assets.js). The service worker caches the full menu for offline browsing after the first successful online visit.
 
-The [Pages workflow](.github/workflows/pages.yml) publishes `docs/` on pushes to `main` and versions the cache from the commit SHA. The repository's Pages source is GitHub Actions.
+The [Pages workflow](.github/workflows/pages.yml) publishes `docs/` on pushes to `main` and versions the menu assets and offline cache from the commit SHA. The repository's Pages source is GitHub Actions.

@@ -197,7 +197,7 @@ h1, h2, h3, p { margin: 0; }
 .hero-cta { min-height: 3.05rem; margin-top: 1.6rem; padding-inline: 1.1rem; }
 .hero-cta span { margin-left: 0.4rem; font-size: 1.15rem; line-height: 1; }
 
-.hero-art { position: relative; min-height: 0; overflow: hidden; background: #efac37; }
+.hero-art { position: relative; min-height: 0; overflow: hidden; background: #e6ddd1; }
 .hero-art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 .hero-product {

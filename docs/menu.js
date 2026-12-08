@@ -85,4 +85,4 @@ export const MENU = [
   },
 ];
 
-export const productImage = (id) => `./assets/${id}.webp`;
+export const productImage = (id) => `./assets/${id}.webp?v=__QUACKIE_BUILD__`;

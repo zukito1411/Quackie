@@ -1,8 +1,9 @@
-importScripts("./offline-assets.js");
+importScripts("./offline-assets.js?v=__QUACKIE_BUILD__");
 
 const scope = new URL(self.registration.scope);
 const cachePrefix = `quackie:${scope.pathname}:`;
 const cacheName = `${cachePrefix}__QUACKIE_BUILD__`;
+const offlineShell = new URL("./index.html?v=__QUACKIE_BUILD__", scope);
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
@@ -37,7 +38,7 @@ async function serve(request) {
     try {
       return await fetch(request);
     } catch {
-      return (await cache.match(request)) ?? (await cache.match(new URL("./", scope))) ?? Response.error();
+      return (await cache.match(offlineShell)) ?? Response.error();
     }
   }
 

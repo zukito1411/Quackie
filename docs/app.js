@@ -1,4 +1,4 @@
-import { MENU, productImage } from "./menu.js";
+import { MENU, productImage } from "./menu.js?v=__QUACKIE_BUILD__";
 
 const products = new Map(MENU.map((product) => [product.id, product]));
 const peso = new Intl.NumberFormat("en-PH", {

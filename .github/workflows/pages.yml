@@ -27,8 +27,8 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Version the offline cache
-        run: sed -i "s/__QUACKIE_BUILD__/${GITHUB_SHA}/g" docs/sw.js
+      - name: Version the menu assets and offline cache
+        run: sed -i "s/__QUACKIE_BUILD__/${GITHUB_SHA}/g" docs/{index.html,app.js,menu.js,offline-assets.js,sw.js}
       - name: Upload the site
         uses: actions/upload-pages-artifact@v4
         with:
